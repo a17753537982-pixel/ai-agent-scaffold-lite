@@ -22,6 +22,8 @@ ai:
                     base-uri: http://appbuilder.baidu.com/v2/ai_search/mcp/
                     sse-endpoint: sse?api_key=bce-v3/ALTAK-YzVy3CZePEHYSsUWDGp6z/84d0c63c2a4006b534ff7bc7402cd38604fe7a13
                     request-timeout: 5000
+                - local:
+                    name: myToolCallbackProvider
             agents:
               - name: RenewableEnergyResearcher
                 description: Researches renewable energy sources.

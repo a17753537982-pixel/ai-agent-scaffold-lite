@@ -94,6 +94,9 @@ public class AiAgentConfigTableVO {
                 //本地脚本工具
                 private StdioServerParameters stdio;
 
+                //本地bean
+                private LocalParameters local;
+
                 @Data
                 public static class SSEServerParameters {
                     private String name;
@@ -119,6 +122,12 @@ public class AiAgentConfigTableVO {
                         private Map<String, String> env;
 
                     }
+                }
+
+                @Data
+                public static class LocalParameters
+                {
+                    private String name;
                 }
 
             }
