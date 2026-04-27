@@ -11,7 +11,7 @@ ai:
           module:
             ai-api:
               base-url: https://z.apiyihe.org
-              api-key: sk-lwtQLeh1P7TYSES9QY8GHmLhwX2CL6BUxW9v1ppFfHphvtRz
+              api-key: sk-C1630ru7JKa3bLECnKpQygp4obRE2Q3BNClrZblrA1c8J9qh
               completions-path: v1/chat/completions
               embeddings-path: v1/embeddings
             chat-model:
@@ -89,3 +89,5 @@ ai:
                   - CodeWriterAgent
                   - CodeReviewerAgent
                   - CodeRefactorerAgent
+            runner:
+              agent-name: CodePipelineAgent

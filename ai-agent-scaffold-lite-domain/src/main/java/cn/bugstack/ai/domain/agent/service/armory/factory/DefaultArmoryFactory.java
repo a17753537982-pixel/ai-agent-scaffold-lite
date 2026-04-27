@@ -1,19 +1,23 @@
 package cn.bugstack.ai.domain.agent.service.armory.factory;
 
 import cn.bugstack.ai.domain.agent.model.entity.ArmoryCommandEntity;
+import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
 import cn.bugstack.ai.domain.agent.service.armory.node.RootNode;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.LlmAgent;
+import com.google.adk.agents.SequentialAgent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.openai.api.OpenAiApi;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 默认的装配工厂
@@ -24,7 +28,16 @@ import java.util.Map;
 @Service
 public class DefaultArmoryFactory {
 
+    @Resource
+    private RootNode rootNode;
 
+    public StrategyHandler<ArmoryCommandEntity, DynamicContext, AiAgentRegisterVO> armoryStrategyHandler() {
+        return rootNode;
+    }
+
+    /**
+     * 定义一个上下文对象，用于各个节点串联的时候，写入数据和使用数据
+     */
     @Data
     @Builder
     @AllArgsConstructor
@@ -36,6 +49,23 @@ public class DefaultArmoryFactory {
          */
         private OpenAiApi openAiApi;
 
+        /**
+         * LLM ChatModel
+         */
+        private ChatModel chatModel;
+
+        /**
+         * 最后一个智能体节点 当作用的，后期可以用map里面按照名字去拿
+         */
+        private SequentialAgent sequentialAgent;
+
+        /**
+         * 智能体配置组
+         */
+        private Map<String, BaseAgent> agentGroup = new HashMap<>();
+
+        private List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = new ArrayList<>();
+
         private Map<String, Object> dataObjects = new HashMap<>();
 
         public <T> void setValue(String key, T value) {
@@ -44,6 +74,25 @@ public class DefaultArmoryFactory {
 
         public <T> T getValue(String key) {
             return (T) dataObjects.get(key);
+        }
+
+        public List<BaseAgent> queryAgentList(List<String> agentsList)
+        {
+            if (agentsList == null || agentsList.isEmpty() || agentGroup == null) {
+                return Collections.emptyList();
+            }
+            List<BaseAgent> agents=new ArrayList<>();
+            for(String agent:agentsList)
+            {
+                BaseAgent baseAgent = agentGroup.get(agent);
+                if(baseAgent==null)
+                {
+                    throw new RuntimeException("illegal Agent:"+agent);
+                }
+                agents.add(baseAgent);
+
+            }
+            return agents;
         }
 
     }

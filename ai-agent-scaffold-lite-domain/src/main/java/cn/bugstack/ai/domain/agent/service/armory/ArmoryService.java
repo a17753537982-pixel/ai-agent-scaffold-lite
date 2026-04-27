@@ -16,9 +16,15 @@ import java.util.List;
 @Service
 public class ArmoryService implements IArmoryService {
 
+    @Resource
+    private DefaultArmoryFactory defaultArmoryFactory;
 
     @Override
     public void acceptArmoryAgents(List<AiAgentConfigTableVO> tables) throws Exception {
-
+        for(AiAgentConfigTableVO table:tables)
+        {
+            StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> handler = defaultArmoryFactory.armoryStrategyHandler();
+            handler.apply(ArmoryCommandEntity.builder().aiAgentConfigTableVO(table).build(),new DefaultArmoryFactory.DynamicContext());
+        }
     }
 }
