@@ -22,7 +22,7 @@ public class AiAgentConfigTableVO {
     /**
      * 智能体配置
      */
-    private Agent agent;
+    private Agent agent;//导演
 
     /**
      * 智能体模块
@@ -52,15 +52,15 @@ public class AiAgentConfigTableVO {
     @Data
     public static class Module {
 
-        private AiApi aiApi;
+        private AiApi aiApi;//网线
 
-        private ChatModel chatModel;
+        private ChatModel chatModel;//引擎 模型+工具
 
-        private List<Agent> agents;
+        private List<Agent> agents;//人员-把 List<Agent> 里的每一个配置都 new 成一个具体的 LlmAgent 实例。
 
-        private List<AgentWorkflow> agentWorkflows;
+        private List<AgentWorkflow> agentWorkflows;//人员怎么合作
 
-        private Runner runner;
+        private Runner runner;//启动 到底谁出来接客？ 插件？
 
         @Data
         public static class Runner {
