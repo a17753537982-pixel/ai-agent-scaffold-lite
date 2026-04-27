@@ -20,51 +20,29 @@ public class LoopAgentNode extends AbstractArmorySupport {
 
     @Override
     protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
+        log.info("Ai Agent 装配操作 - LoopAgentNode");
 
-        List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
-        //移除当前处理的节点
-        AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.remove(0);
+        AiAgentConfigTableVO.Module.AgentWorkflow currentAgentWorkflow = dynamicContext.getCurrentAgentWorkflow();
 
-        //开始装配：
-        List<String> subAgentsName = agentWorkflow.getSubAgents();
-        List<BaseAgent> subagents=dynamicContext.queryAgentList(subAgentsName);
+        List<String> subAgentNames = currentAgentWorkflow.getSubAgents();
+        List<BaseAgent> subAgents = dynamicContext.queryAgentList(subAgentNames);
 
-        LoopAgent loopAgent=LoopAgent.builder().
-                name(agentWorkflow.getName())
-                .description(agentWorkflow.getDescription())
-                .subAgents(subagents)
-                .maxIterations(agentWorkflow.getMaxIterations())
-                .build();
-        dynamicContext.getAgentGroup().put(agentWorkflow.getName(),loopAgent);
+        LoopAgent loopAgent =
+                LoopAgent.builder()
+                        .name(currentAgentWorkflow.getName())
+                        .description(currentAgentWorkflow.getDescription())
+                        .subAgents(subAgents)
+                        .maxIterations(currentAgentWorkflow.getMaxIterations())
+                        .build();
 
-        return router(requestParameter,dynamicContext);
+        dynamicContext.getAgentGroup().put(currentAgentWorkflow.getName(), loopAgent);
+
+        return router(requestParameter, dynamicContext);
     }
 
     @Override
     public StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> get(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
-        List<AiAgentConfigTableVO.Module.AgentWorkflow> agentWorkflows = dynamicContext.getAgentWorkflows();
-
-        if(null==agentWorkflows || agentWorkflows.isEmpty())
-        {
-            return defaultStrategyHandler;
-        }
-        AiAgentConfigTableVO.Module.AgentWorkflow agentWorkflow = agentWorkflows.get(0);
-        String type = agentWorkflow.getType();
-        AgentTypeEnum agentTypeEnum = AgentTypeEnum.formType(type);
-        if(agentTypeEnum==null)
-        {
-            throw new RuntimeException("agentFlow Type is Error");
-        }
-
-        String node= agentTypeEnum.getNode();
-        return switch(node)
-        {
-            //只有在运行程序的才使用 因此可以用bean对象里面去拿
-            case "parallelAgentNode" -> getBean("parallelAgentNode");
-            case "sequentialAgentNode" -> getBean("sequentialAgentNode");
-            default -> defaultStrategyHandler;
-
-        };
-
+        return getBean("agentWorkflowNode");
     }
+
 }
