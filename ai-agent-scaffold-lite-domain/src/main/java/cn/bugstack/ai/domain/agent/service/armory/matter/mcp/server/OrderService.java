@@ -1,4 +1,4 @@
-package cn.bugstack.ai.domain.agent.service.armory.mcp.server;
+package cn.bugstack.ai.domain.agent.service.armory.matter.mcp.server;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
