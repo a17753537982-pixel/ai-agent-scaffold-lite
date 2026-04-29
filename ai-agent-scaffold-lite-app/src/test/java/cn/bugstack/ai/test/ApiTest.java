@@ -1,6 +1,4 @@
 package cn.bugstack.ai.test;
-import cn.bugstack.ai.domain.agent.service.armory.matter.patch.MySpringAI;
-import com.alibaba.fastjson.JSON;
 import com.google.adk.agents.LlmAgent;
 import com.google.adk.events.Event;
 import com.google.adk.models.springai.SpringAI;
@@ -9,21 +7,15 @@ import com.google.adk.sessions.Session;
 import com.google.genai.types.Content;
 import com.google.genai.types.Part;
 import io.reactivex.rxjava3.core.Flowable;
-import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.content.Media;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.openai.api.OpenAiApi;
 
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
-import org.springframework.util.MimeType;
 import org.springframework.util.MimeTypeUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -37,8 +29,8 @@ public class ApiTest {
 
     public static void main(String[] args) throws Exception {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        InputStream resourceAsStream = classLoader.getResourceAsStream("dog.png");
-        Resource resource = new ClassPathResource("dog.png", classLoader);
+        InputStream resourceAsStream = classLoader.getResourceAsStream("files/dog.png");
+        Resource resource = new ClassPathResource("files/dog.png", classLoader);
         assert resourceAsStream != null;
 
         OpenAiApi openAiApi = OpenAiApi.builder()

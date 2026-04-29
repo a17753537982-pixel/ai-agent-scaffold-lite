@@ -11,7 +11,7 @@ ai:
           module:
             ai-api:
               base-url: https://z.apiyihe.org
-              api-key: sk-C1630ru7JKa3bLECnKpQygp4obRE2Q3BNClrZblrA1c8J9qh
+              api-key: sk-YwRAjZURPReyhdrGyF2m0prvkhC2sr95bDj9PXeufaDq4Zr6
               completions-path: v1/chat/completions
               embeddings-path: v1/embeddings
             chat-model:
