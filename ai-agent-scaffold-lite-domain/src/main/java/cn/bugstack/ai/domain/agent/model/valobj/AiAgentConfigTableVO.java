@@ -83,6 +83,8 @@ public class AiAgentConfigTableVO {
 
             private String model;
             private List<ToolMcp> toolMcpList;
+            private List<ToolSkills> toolSkillsList;
+
 
             @Data
             public static class ToolMcp {
@@ -131,6 +133,21 @@ public class AiAgentConfigTableVO {
                     private String name;
                 }
 
+            }
+
+            @Data
+            public static class ToolSkills
+            {
+                /**
+                 * 类型 包括directory（用户配置，映射进来的）、resource（放在工程之下的)）
+                 */
+                //resource
+                private String type="directory";
+
+                /**
+                 * 路径：
+                 */
+                private String path;
             }
         }
 
